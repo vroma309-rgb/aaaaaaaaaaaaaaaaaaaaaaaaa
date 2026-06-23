@@ -1,0 +1,109 @@
+:root {
+    /* ========================================
+       TYPOGRAPHY
+       ======================================== */
+
+    /* ----- ШРИФТИ ----- */
+    --typography-font-main: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --typography-font-code: 'JetBrains Mono', 'Fira Code', monospace;
+
+    /* ----- РОЗМІРИ ТЕКСТУ ----- */
+    --typography-body-fs: 16px;
+    --typography-small-fs: 14px;
+
+    --typography-h1-fs: 48px;
+    --typography-h2-fs: 36px;
+    --typography-h3-fs: 28px;
+    --typography-h4-fs: 24px;
+    --typography-h5-fs: 20px;
+    --typography-h6-fs: 18px;
+
+    /* ----- ВИСОТА РЯДКА ----- */
+    --typography-body-lh: 1.6;
+    --typography-h1-lh: 1.2;
+    --typography-h2-lh: 1.25;
+    --typography-h3-lh: 1.3;
+    --typography-h4-lh: 1.35;
+    --typography-h5-lh: 1.4;
+    --typography-h6-lh: 1.45;
+
+    /* ----- ВАГА ШРИФТУ ----- */
+    --typography-fw-normal: 400;
+    --typography-fw-medium: 500;
+    --typography-fw-semibold: 600;
+    --typography-fw-bold: 700;
+
+    /* ----- ВІДСТУПИ (margin-bottom) ----- */
+    --typography-h1-mb: 24px;
+    --typography-h2-mb: 20px;
+    --typography-h3-mb: 16px;
+    --typography-h4-mb: 12px;
+    --typography-h5-mb: 8px;
+    --typography-h6-mb: 8px;
+    --typography-p-mb: 24px;
+    --typography-list-mb: 24px;
+    --typography-list-padding: 32px;
+    --typography-li-mb: 8px;
+    --typography-quote-padding: 16px 0 16px 24px;
+    --typography-quote-margin: 24px 0;
+    --typography-quote-border: 4px solid #e5e7eb;
+    --typography-code-padding: 2px 6px;
+    --typography-code-radius: 4px;
+
+    /* ----- КОЛЬОРИ ----- */
+    --typography-color-text: #1a1a1a;
+    --typography-color-link: #2563eb;
+    --typography-color-link-hover: #1d4ed8;
+    --typography-color-muted: #6b7280;
+    --typography-color-bg-code: #f1f5f9;
+
+    --bg: #000;
+}
+
+:root {
+    /* ========================================
+       TRANSITIONS — HEADER
+       ======================================== */
+
+    /* Кольори */
+    --transition-header-color-logo: color 0.3s;         /* .header-logo */
+    --transition-header-color-link: color 0.3s;         /* .header-link, .mobile-nav-row a */
+    --transition-header-color-lang: color 0.3s;         /* .header-lang-link */
+    --transition-header-color-theme: color 0.3s;        /* .header-theme */
+    /* Підкреслення */
+    --transition-header-width: width 0.3s;              /* .header-link::after, .mobile-nav-row a::after */
+    --transition-header-left: left 0.3s;                /* .header-link::after, .mobile-nav-row a::after */
+    /* Навігація */
+    --transition-header-nav: opacity 0.6s ease, visibility 0.6s ease;        /* .header-nav */
+    /* Бургер */
+    --transition-header-burger: opacity 0.6s ease, visibility 0.6s ease;     /* .header-burger */
+    --transition-header-burger-span: 0.3s;                                    /* .header-burger span */
+    /* Мобільне меню */
+    --transition-header-mobile-nav: max-height 0.8s ease-out, opacity 0.4s ease; /* .header-mobile-nav */
+}
+:root {
+    /* ========================================
+       TRANSITIONS — FOOTER
+       ======================================== */
+
+    --transition-footer-color-link: color 0.3s;   /* .footer-link, .footer-social-link */
+
+    --transition-footer-width: width 0.3s;   /* .footer-title-link::after */
+--transition-footer-left: left 0.3s;     /* .footer-title-link::after */
+}
+/* ========================================
+   TRANSITIONS — THEME
+   ======================================== */
+
+:root {
+    --transition-theme-bg: background-color 0.5s ease;
+    --transition-theme-color: color 0.5s ease;
+    --transition-theme-border: border-color 0.5s ease;
+    --transition-theme-fill: fill 0.5s ease;
+    --transition-theme-stroke: stroke 0.5s ease;
+    --transition-theme-shadow: box-shadow 0.5s ease;
+}
+:root {
+    --transition-btn-social: all 0.2s ease;   /* .btn-social */
+    --transition-btn-action: all 0.2s ease;   /* .btn-action */
+}

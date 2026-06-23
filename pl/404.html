@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — В доступі відказано</title>    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        /* ===== Скидання ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000000;
+            color: #cc3333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ===== Шумовий фон ===== */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: 
+                repeating-linear-gradient(0deg, 
+                    rgba(255, 0, 0, 0.02) 0px, 
+                    rgba(255, 0, 0, 0.02) 2px,
+                    transparent 2px, 
+                    transparent 6px
+                ),
+                repeating-linear-gradient(90deg, 
+                    rgba(255, 0, 0, 0.01) 0px, 
+                    rgba(255, 0, 0, 0.01) 1px,
+                    transparent 1px, 
+                    transparent 5px
+                );
+            pointer-events: none;
+            z-index: 0;
+            animation: scanlines 0.12s linear infinite;
+        }
+
+        @keyframes scanlines {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(5px); }
+        }
+
+        /* ===== Червоний ореол ===== */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vmax;
+            height: 80vmax;
+            background: radial-gradient(circle, rgba(255, 0, 0, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+            animation: redPulse 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes redPulse {
+            0% {
+                opacity: 0.5;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.3);
+            }
+        }
+
+        /* ===== Фонові значки помилок ===== */
+        .error-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .error-icon {
+            position: absolute;
+            opacity: 0;
+            animation: errorFloat 5s ease-in-out infinite;
+            color: rgba(255, 0, 0, 0.07);
+            text-shadow: 0 0 30px rgba(255, 0, 0, 0.03);
+            font-weight: 700;
+            user-select: none;
+            font-family: 'Courier New', monospace;
+        }
+
+/* ===== Текстові помилки ===== */
+.error-text {
+    font-size: 11px !important;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgba(255, 0, 0, 0.06);
+    text-shadow: 0 0 20px rgba(255, 0, 0, 0.03);
+    white-space: nowrap;
+    font-family: 'Courier New', monospace;
+}
+
+/* ===== ВСІ 100 ПОЗИЦІЙ ===== */
+/* Значки ⚠ (1-30) */
+.error-icon:nth-child(1) { top: 2%; left: 3%; animation-delay: 0.05s; font-size: 22px; }
+.error-icon:nth-child(2) { top: 5%; left: 18%; animation-delay: 0.45s; font-size: 16px; }
+.error-icon:nth-child(3) { top: 8%; left: 35%; animation-delay: 0.85s; font-size: 28px; }
+.error-icon:nth-child(4) { top: 3%; left: 55%; animation-delay: 0.15s; font-size: 18px; }
+.error-icon:nth-child(5) { top: 10%; left: 72%; animation-delay: 1.25s; font-size: 24px; }
+.error-icon:nth-child(6) { top: 1%; left: 90%; animation-delay: 0.65s; font-size: 14px; }
+.error-icon:nth-child(7) { top: 15%; left: 5%; animation-delay: 1.05s; font-size: 30px; }
+.error-icon:nth-child(8) { top: 20%; left: 22%; animation-delay: 0.35s; font-size: 20px; }
+.error-icon:nth-child(9) { top: 12%; left: 48%; animation-delay: 1.45s; font-size: 16px; }
+.error-icon:nth-child(10) { top: 25%; left: 65%; animation-delay: 0.75s; font-size: 32px; }
+.error-icon:nth-child(11) { top: 18%; left: 85%; animation-delay: 1.15s; font-size: 18px; }
+.error-icon:nth-child(12) { top: 30%; left: 8%; animation-delay: 0.25s; font-size: 22px; }
+.error-icon:nth-child(13) { top: 35%; left: 28%; animation-delay: 1.35s; font-size: 15px; }
+.error-icon:nth-child(14) { top: 28%; left: 48%; animation-delay: 0.55s; font-size: 26px; }
+.error-icon:nth-child(15) { top: 40%; left: 68%; animation-delay: 1.55s; font-size: 17px; }
+.error-icon:nth-child(16) { top: 32%; left: 88%; animation-delay: 0.95s; font-size: 21px; }
+.error-icon:nth-child(17) { top: 48%; left: 2%; animation-delay: 0.12s; font-size: 19px; }
+.error-icon:nth-child(18) { top: 52%; left: 18%; animation-delay: 0.82s; font-size: 24px; }
+.error-icon:nth-child(19) { top: 45%; left: 38%; animation-delay: 1.22s; font-size: 28px; }
+.error-icon:nth-child(20) { top: 55%; left: 58%; animation-delay: 0.42s; font-size: 16px; }
+.error-icon:nth-child(21) { top: 42%; left: 78%; animation-delay: 1.42s; font-size: 20px; }
+.error-icon:nth-child(22) { top: 60%; left: 5%; animation-delay: 0.72s; font-size: 30px; }
+.error-icon:nth-child(23) { top: 65%; left: 25%; animation-delay: 1.02s; font-size: 18px; }
+.error-icon:nth-child(24) { top: 58%; left: 45%; animation-delay: 0.32s; font-size: 22px; }
+.error-icon:nth-child(25) { top: 70%; left: 65%; animation-delay: 1.32s; font-size: 15px; }
+.error-icon:nth-child(26) { top: 62%; left: 85%; animation-delay: 0.52s; font-size: 27px; }
+.error-icon:nth-child(27) { top: 78%; left: 8%; animation-delay: 1.52s; font-size: 19px; }
+.error-icon:nth-child(28) { top: 82%; left: 28%; animation-delay: 0.22s; font-size: 23px; }
+.error-icon:nth-child(29) { top: 75%; left: 48%; animation-delay: 1.22s; font-size: 16px; }
+.error-icon:nth-child(30) { top: 85%; left: 68%; animation-delay: 0.62s; font-size: 25px; }
+
+/* Значки ✖ (31-60) */
+.error-icon:nth-child(31) { top: 88%; left: 88%; animation-delay: 1.62s; font-size: 20px; }
+.error-icon:nth-child(32) { top: 92%; left: 5%; animation-delay: 0.08s; font-size: 28px; }
+.error-icon:nth-child(33) { top: 95%; left: 25%; animation-delay: 0.88s; font-size: 17px; }
+.error-icon:nth-child(34) { top: 90%; left: 45%; animation-delay: 1.28s; font-size: 22px; }
+.error-icon:nth-child(35) { top: 96%; left: 65%; animation-delay: 0.48s; font-size: 19px; }
+.error-icon:nth-child(36) { top: 93%; left: 82%; animation-delay: 1.48s; font-size: 26px; }
+.error-icon:nth-child(37) { top: 7%; left: 42%; animation-delay: 0.28s; font-size: 29px; }
+.error-icon:nth-child(38) { top: 22%; left: 55%; animation-delay: 1.18s; font-size: 14px; }
+.error-icon:nth-child(39) { top: 37%; left: 12%; animation-delay: 0.58s; font-size: 31px; }
+.error-icon:nth-child(40) { top: 47%; left: 52%; animation-delay: 1.38s; font-size: 18px; }
+.error-icon:nth-child(41) { top: 68%; left: 38%; animation-delay: 0.18s; font-size: 24px; }
+.error-icon:nth-child(42) { top: 80%; left: 58%; animation-delay: 0.98s; font-size: 16px; }
+.error-icon:nth-child(43) { top: 14%; left: 78%; animation-delay: 1.58s; font-size: 33px; }
+.error-icon:nth-child(44) { top: 33%; left: 72%; animation-delay: 0.38s; font-size: 21px; }
+.error-icon:nth-child(45) { top: 55%; left: 42%; animation-delay: 1.08s; font-size: 27px; }
+.error-icon:nth-child(46) { top: 72%; left: 15%; animation-delay: 0.68s; font-size: 15px; }
+.error-icon:nth-child(47) { top: 44%; left: 92%; animation-delay: 1.68s; font-size: 23px; }
+.error-icon:nth-child(48) { top: 64%; left: 55%; animation-delay: 0.48s; font-size: 30px; }
+.error-icon:nth-child(49) { top: 17%; left: 35%; animation-delay: 1.28s; font-size: 17px; }
+.error-icon:nth-child(50) { top: 52%; left: 75%; animation-delay: 0.78s; font-size: 25px; }
+.error-icon:nth-child(51) { top: 76%; left: 78%; animation-delay: 1.78s; font-size: 19px; }
+.error-icon:nth-child(52) { top: 87%; left: 38%; animation-delay: 0.02s; font-size: 28px; }
+.error-icon:nth-child(53) { top: 4%; left: 60%; animation-delay: 0.82s; font-size: 16px; }
+.error-icon:nth-child(54) { top: 26%; left: 18%; animation-delay: 1.42s; font-size: 22px; }
+.error-icon:nth-child(55) { top: 38%; left: 45%; animation-delay: 0.52s; font-size: 20px; }
+.error-icon:nth-child(56) { top: 50%; left: 30%; animation-delay: 1.52s; font-size: 29px; }
+.error-icon:nth-child(57) { top: 62%; left: 72%; animation-delay: 0.22s; font-size: 18px; }
+.error-icon:nth-child(58) { top: 74%; left: 92%; animation-delay: 0.92s; font-size: 24px; }
+.error-icon:nth-child(59) { top: 84%; left: 72%; animation-delay: 1.92s; font-size: 21px; }
+.error-icon:nth-child(60) { top: 30%; left: 82%; animation-delay: 0.32s; font-size: 26px; }
+
+/* Значки ! (61-90) */
+.error-icon:nth-child(61) { top: 2%; left: 78%; animation-delay: 0.92s; font-size: 20px; }
+.error-icon:nth-child(62) { top: 9%; left: 52%; animation-delay: 1.92s; font-size: 27px; }
+.error-icon:nth-child(63) { top: 16%; left: 12%; animation-delay: 0.12s; font-size: 16px; }
+.error-icon:nth-child(64) { top: 23%; left: 42%; animation-delay: 0.72s; font-size: 24px; }
+.error-icon:nth-child(65) { top: 31%; left: 62%; animation-delay: 1.72s; font-size: 19px; }
+.error-icon:nth-child(66) { top: 39%; left: 22%; animation-delay: 0.42s; font-size: 28px; }
+.error-icon:nth-child(67) { top: 46%; left: 48%; animation-delay: 1.12s; font-size: 15px; }
+.error-icon:nth-child(68) { top: 54%; left: 12%; animation-delay: 0.82s; font-size: 22px; }
+.error-icon:nth-child(69) { top: 61%; left: 62%; animation-delay: 1.82s; font-size: 26px; }
+.error-icon:nth-child(70) { top: 69%; left: 22%; animation-delay: 0.22s; font-size: 17px; }
+.error-icon:nth-child(71) { top: 76%; left: 42%; animation-delay: 0.62s; font-size: 23px; }
+.error-icon:nth-child(72) { top: 83%; left: 62%; animation-delay: 1.62s; font-size: 20px; }
+.error-icon:nth-child(73) { top: 91%; left: 12%; animation-delay: 0.52s; font-size: 29px; }
+.error-icon:nth-child(74) { top: 97%; left: 32%; animation-delay: 1.52s; font-size: 16px; }
+.error-icon:nth-child(75) { top: 94%; left: 52%; animation-delay: 0.02s; font-size: 24px; }
+.error-icon:nth-child(76) { top: 89%; left: 72%; animation-delay: 0.62s; font-size: 18px; }
+.error-icon:nth-child(77) { top: 11%; left: 8%; animation-delay: 1.22s; font-size: 31px; }
+.error-icon:nth-child(78) { top: 27%; left: 32%; animation-delay: 0.32s; font-size: 21px; }
+.error-icon:nth-child(79) { top: 43%; left: 58%; animation-delay: 1.32s; font-size: 25px; }
+.error-icon:nth-child(80) { top: 59%; left: 28%; animation-delay: 0.92s; font-size: 19px; }
+.error-icon:nth-child(81) { top: 73%; left: 48%; animation-delay: 1.92s; font-size: 27px; }
+.error-icon:nth-child(82) { top: 86%; left: 18%; animation-delay: 0.18s; font-size: 15px; }
+.error-icon:nth-child(83) { top: 6%; left: 28%; animation-delay: 0.78s; font-size: 22px; }
+.error-icon:nth-child(84) { top: 21%; left: 68%; animation-delay: 1.78s; font-size: 18px; }
+.error-icon:nth-child(85) { top: 36%; left: 78%; animation-delay: 0.38s; font-size: 26px; }
+.error-icon:nth-child(86) { top: 51%; left: 68%; animation-delay: 1.08s; font-size: 20px; }
+.error-icon:nth-child(87) { top: 66%; left: 48%; animation-delay: 0.28s; font-size: 24px; }
+.error-icon:nth-child(88) { top: 79%; left: 28%; animation-delay: 1.28s; font-size: 17px; }
+.error-icon:nth-child(89) { top: 96%; left: 78%; animation-delay: 0.88s; font-size: 28px; }
+.error-icon:nth-child(90) { top: 56%; left: 88%; animation-delay: 1.88s; font-size: 21px; }
+
+/* Текстові помилки (91-100) */
+.error-icon:nth-child(91) { top: 4%; left: 82%; animation-delay: 0.25s; font-size: 11px; }
+.error-icon:nth-child(92) { top: 14%; left: 25%; animation-delay: 1.05s; font-size: 11px; }
+.error-icon:nth-child(93) { top: 24%; left: 75%; animation-delay: 2.05s; font-size: 11px; }
+.error-icon:nth-child(94) { top: 34%; left: 15%; animation-delay: 0.45s; font-size: 11px; }
+.error-icon:nth-child(95) { top: 44%; left: 85%; animation-delay: 1.85s; font-size: 11px; }
+.error-icon:nth-child(96) { top: 54%; left: 35%; animation-delay: 0.65s; font-size: 11px; }
+.error-icon:nth-child(97) { top: 64%; left: 65%; animation-delay: 1.65s; font-size: 11px; }
+.error-icon:nth-child(98) { top: 74%; left: 5%; animation-delay: 0.15s; font-size: 11px; }
+.error-icon:nth-child(99) { top: 84%; left: 55%; animation-delay: 1.45s; font-size: 11px; }
+.error-icon:nth-child(100) { top: 94%; left: 35%; animation-delay: 2.45s; font-size: 11px; }
+
+        @keyframes errorFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.3) rotate(-15deg);
+            }
+            12% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+            35% {
+                opacity: 1;
+                transform: translateY(-12px) scale(1.15) rotate(8deg);
+            }
+            55% {
+                opacity: 0.9;
+                transform: translateY(5px) scale(0.85) rotate(-5deg);
+            }
+            78% {
+                opacity: 0.5;
+                transform: translateY(-8px) scale(0.6) rotate(12deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(25px) scale(0.2) rotate(20deg);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        /* ===== Основна секція ===== */
+        .error-404 {
+            padding: 50px 0 70px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* ===== 404 (НЕРУХОМИЙ) ===== */
+        .error-404__code {
+            font-size: clamp(120px, 20vw, 220px);
+            font-weight: 900;
+            line-height: 1;
+            color: #ff0000;
+            text-shadow: 
+                0 0 40px rgba(255, 0, 0, 0.8),
+                0 0 80px rgba(255, 0, 0, 0.4),
+                0 0 150px rgba(255, 0, 0, 0.2);
+            letter-spacing: -8px;
+            position: relative;
+            margin-bottom: 8px;
+            animation: none;
+        }
+
+        /* ===== Заголовок ===== */
+        .error-404__title {
+            font-size: clamp(24px, 4vw, 42px);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 12px;
+            color: #ff1a1a;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+            animation: flickerTitle 3.5s infinite;
+        }
+
+        @keyframes flickerTitle {
+            0%, 100% { opacity: 1; }
+            4% { opacity: 0.2; }
+            8% { opacity: 1; }
+            50% { opacity: 1; }
+            54% { opacity: 0.15; }
+            58% { opacity: 1; }
+        }
+
+        /* ===== Статус ===== */
+        .error-404__status {
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: #ff3333;
+            opacity: 0.6;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 0, 0, 0.12);
+            display: inline-block;
+            padding: 8px 24px;
+            background: rgba(255, 0, 0, 0.04);
+            border-radius: 3px;
+            animation: blinkStatus 1.8s step-end infinite;
+        }
+
+        @keyframes blinkStatus {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 0.15; }
+        }
+
+        /* ===== Роздільник ===== */
+        .error-404__divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff0000, transparent);
+            margin: 5px auto 30px;
+            border-radius: 4px;
+            animation: dividerPulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes dividerPulse {
+            0%, 100% { opacity: 0.3; transform: scaleX(1); }
+            50% { opacity: 1; transform: scaleX(1.5); }
+        }
+
+        /* ===== Текст-вступ ===== */
+        .error-404__intro {
+            max-width: 850px;
+            margin: 0 auto 40px;
+            font-size: 17px;
+            line-height: 2;
+            color: #cc3333;
+            letter-spacing: 0.3px;
+            border-left: 3px solid rgba(255, 0, 0, 0.25);
+            padding-left: 24px;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(90deg, rgba(255, 0, 0, 0.03), transparent);
+            padding: 18px 24px;
+            border-radius: 4px;
+        }
+
+        .error-404__intro .blink {
+            animation: blink 1s step-end infinite;
+            color: #ff0000;
+            font-weight: 700;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* ===== Сітка ===== */
+.error-404__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 8px;
+}
+
+/* ===== Картка ===== */
+.error-404__item {
+    background: rgba(8, 0, 0, 0.92);
+    border: 1px solid rgba(255, 0, 0, 0.1);
+    border-radius: 6px;
+    padding: 14px 16px 16px;
+    text-align: left;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    backdrop-filter: blur(2px);
+}
+
+.error-404__item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 0, 0, 0.04), transparent 60%);
+    pointer-events: none;
+}
+
+.error-404__item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: #ff0000;
+    opacity: 0.15;
+    transition: 0.3s;
+}
+
+.error-404__item:hover {
+    border-color: rgba(255, 0, 0, 0.35);
+    background: rgba(14, 0, 0, 0.95);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 50px rgba(255, 0, 0, 0.08);
+}
+
+.error-404__item:hover::after {
+    opacity: 0.8;
+    width: 4px;
+    box-shadow: 0 0 40px rgba(255, 0, 0, 0.2);
+}
+
+.error-404__head {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #ff3333;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+    font-family: 'Courier New', monospace;
+}
+
+.error-404__head::before {
+    content: '▸ ';
+    color: #ff0000;
+    font-weight: 300;
+}
+
+.error-404__desc {
+    display: block;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #aa3333;
+    position: relative;
+    z-index: 1;
+    font-family: 'Courier New', monospace;
+}
+
+.error-404__item:hover .error-404__desc {
+    color: #cc4444;
+}
+
+/* ===== Термінальний рядок ===== */
+.terminal-bar {
+    margin-top: 35px;
+    padding: 14px 20px;
+    background: rgba(8, 0, 0, 0.85);
+    border: 1px solid rgba(255, 0, 0, 0.12);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #ff3333;
+    font-family: 'Courier New', monospace;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.terminal-bar .dot {
+    width: 10px;
+    height: 10px;
+    background: #ff0000;
+    border-radius: 50%;
+    animation: dotPulse 1.2s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes dotPulse {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.3); }
+}
+
+.terminal-bar .cmd {
+    color: #ff5555;
+    letter-spacing: 1.5px;
+}
+
+.terminal-bar .cursor {
+    display: inline-block;
+    width: 10px;
+    height: 18px;
+    background: #ff0000;
+    animation: cursorBlink 0.9s step-end infinite;
+}
+
+@keyframes cursorBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 992px) {
+    .error-404__grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .error-404 {
+        padding: 30px 0 40px;
+    }
+    .error-404__title {
+        letter-spacing: 5px;
+        font-size: clamp(20px, 4vw, 28px);
+    }
+    .error-404__intro {
+        font-size: 14px;
+        padding: 12px 16px;
+        border-left-width: 2px;
+        margin-bottom: 30px;
+    }
+    .error-404__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    .error-404__item {
+        padding: 12px 14px 14px;
+    }
+    .error-404__head {
+        font-size: 11.5px;
+        margin-bottom: 4px;
+    }
+    .error-404__desc {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+    .terminal-bar {
+        font-size: 12px;
+        padding: 12px 16px;
+        gap: 8px;
+        margin-top: 30px;
+    }
+    .terminal-bar .cursor {
+        height: 16px;
+        width: 9px;
+    }
+    .error-icon {
+        font-size: 11px !important;
+    }
+    .error-text {
+        font-size: 9px !important;
+    }
+}
+
+@media (max-width: 550px) {
+    .error-404__grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .error-404__item {
+        padding: 12px 14px 14px;
+    }
+    .error-404__head {
+        font-size: 12px;
+    }
+    .error-404__desc {
+        font-size: 11.5px;
+        line-height: 1.6;
+    }
+    .error-404__intro {
+        font-size: 13px;
+        padding: 10px 14px;
+    }
+    .error-404__code {
+        font-size: 70px;
+        letter-spacing: -4px;
+    }
+    .error-404__title {
+        font-size: 16px;
+        letter-spacing: 3px;
+    }
+    .error-404__status {
+        font-size: 10px;
+        letter-spacing: 2px;
+        padding: 4px 12px;
+    }
+    .terminal-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        font-size: 11px;
+        padding: 12px 14px;
+        margin-top: 25px;
+    }
+    .terminal-bar .cursor {
+        height: 14px;
+        width: 8px;
+    }
+    .error-icon {
+        font-size: 9px !important;
+    }
+    .error-text {
+        font-size: 8px !important;
+    }
+}
+
+        /* ===== Header/Footer ===== */
+        .header, .footer {
+            background: rgba(0, 0, 0, 0.95) !important;
+            border-color: rgba(255, 0, 0, 0.05) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== Фонові значки помилок ===== -->
+<!-- ===== Фонові помилки (значки + текст) ===== -->
+<!-- ===== Фонові помилки (значки + текст) ===== -->
+<div class="error-bg">
+    <!-- Значки ⚠ (30 штук) -->
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    <span class="error-icon">⚠</span>
+    
+    <!-- Значки ✖ (30 штук) -->
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    <span class="error-icon">✖</span>
+    
+    <!-- Значки ! (30 штук) -->
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    <span class="error-icon">!</span>
+    
+    <!-- Текстові помилки (10 штук) -->
+    <span class="error-icon error-text">ACCESS DENIED</span>
+    <span class="error-icon error-text">SYSTEM FAILURE</span>
+    <span class="error-icon error-text">CRITICAL ERROR</span>
+    <span class="error-icon error-text">UNAUTHORIZED</span>
+    <span class="error-icon error-text">CONNECTION LOST</span>
+    <span class="error-icon error-text">KERNEL PANIC</span>
+    <span class="error-icon error-text">DATA CORRUPTED</span>
+    <span class="error-icon error-text">PROTOCOL ERROR</span>
+    <span class="error-icon error-text">SECURITY BREACH</span>
+    <span class="error-icon error-text">TOKEN EXPIRED</span>
+</div>
+
+    <header class="header" id="header"></header>
+
+    <main>
+        <section>
+            <div class="container">
+                <div class="error-404">
+
+                    <h1 class="error-404__code">404</h1>
+                    <p class="error-404__title">В доступі відказано</p>
+                    <div class="error-404__divider"></div>
+
+                    <div class="error-404__status">⛔ ДОСТУП ЗАБОРОНЕНО ⛔</div>
+
+                    <p class="error-404__intro">
+                        <span class="blink">▶</span> Ця сторінка перебуває за межами вашого периметра безпеки. 
+                        Її вміст не може бути відображений через відсутність цифрового підпису доступу.
+                    </p>
+
+                    <div class="error-404__grid">
+                        <div class="error-404__item">
+                            <span class="error-404__head">Сторінку класифіковано.</span>
+                            <span class="error-404__desc">Вміст цієї сторінки позначено як конфіденційний. Ваш поточний рівень допуску не дозволяє дешифрувати її вміст. Будь-яке подальше втручання фіксуватиметься.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Рівень доступу: недостатній.</span>
+                            <span class="error-404__desc">Для перегляду потрібен щонайменше рівень «Альфа». Ваш поточний рівень — «Гість». Підвищення неможливе без ручного підтвердження з боку контролюючого органу.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Причина: не вказана.</span>
+                            <span class="error-404__desc">Система безпеки не змогла визначити точну причину блокування. Ймовірно, спрацював автоматичний протокол захисту від невідомих загроз. Інцидент зареєстровано.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Протокол безпеки порушено.</span>
+                            <span class="error-404__desc">Виявлено аномальну активність, що призвела до розриву захисного контуру. Усі з'єднання тимчасово заблоковані до завершення сканування вразливостей.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">З'єднання перервано.</span>
+                            <span class="error-404__desc">Канал зв'язку було обірвано через виявлення стороннього втручання. Повторне встановлення з'єднання вимагає нової сесії авторизації.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Шлях заблоковано.</span>
+                            <span class="error-404__desc">Маршрут до цільового вузла перекрито на рівні ядра мережі. Можлива причина — спрацювання системи запобігання вторгненням (IPS). Альтернативні шляхи відсутні.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Доступ обмежено.</span>
+                            <span class="error-404__desc">Політика безпеки забороняє доступ до цього ресурсу з вашої поточної геолокації або пристрою. Доступ можливий лише з авторизованих терміналів.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Дозвіл не отримано.</span>
+                            <span class="error-404__desc">Сервер авторизації відхилив ваш запит. Причина: відсутній необхідний токен безпеки. Токен неможливо згенерувати автоматично.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Подальші дії неможливі.</span>
+                            <span class="error-404__desc">Усі спроби обійти захист призвели до блокування облікового запису. Подальші дії вимагають втручання адміністратора.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Ключ доступу не розпізнано.</span>
+                            <span class="error-404__desc">Наданий ключ не відповідає жодному активному профілю. Можливо, термін його дії закінчився або ключ було відкликано.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Ідентифікатор недійсний.</span>
+                            <span class="error-404__desc">Ваш ідентифікатор не пройшов перевірку в базі даних. Ймовірно, він був пошкоджений або не зареєстрований належним чином.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Сеанс перервано.</span>
+                            <span class="error-404__desc">Сеанс було примусово завершено через виявлення невідповідності контрольних сум. Усі незбережені дані втрачено.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Спробу повторно відхилено.</span>
+                            <span class="error-404__desc">Автоматична система блокування відхилила вашу повторну спробу. Частота запитів перевищила допустимий ліміт.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Очікування авторизації…</span>
+                            <span class="error-404__desc">Система очікує підтвердження від третьої сторони. Процес може тривати невизначений час. Будь ласка, не оновлюйте сторінку.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Точка входу закрита.</span>
+                            <span class="error-404__desc">Порт призначення було закрито адміністратором мережі. Вхід через цей інтерфейс більше не підтримується.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Доступ анульовано.</span>
+                            <span class="error-404__desc">Раніше наданий доступ було скасовано вручну або автоматично після закінчення терміну дії дозволу.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Права перегляду відсутні.</span>
+                            <span class="error-404__desc">Ваш профіль не має привілеїв читання для цього об'єкта. Запит на отримання прав можна подати через форму зворотного зв'язку (якщо вона доступна).</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Перевірку не пройдено.</span>
+                            <span class="error-404__desc">Система не змогла верифікувати вашу особу. Можливо, дані вашої сесії були змінені або підроблені.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Маршрут недоступний.</span>
+                            <span class="error-404__desc">Мережевий шлях до цільового ресурсу не знайдено. Можливо, ресурс було переміщено або видалено.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Час очікування вичерпано.</span>
+                            <span class="error-404__desc">Сервер не відповів протягом відведеного часу. Перевантаження мережі або відмова цільового вузла.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Сторінку заархівовано.</span>
+                            <span class="error-404__desc">Запитувана сторінка перебуває в архіві та недоступна для онлайн-перегляду. Для доступу до архіву потрібні спеціальні повноваження.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Загрозу виявлено.</span>
+                            <span class="error-404__desc">Система виявила потенційну загрозу у вмісті сторінки або вашому запиті. Доступ заблоковано до завершення аналізу.</span>
+                        </div>
+
+                        <div class="error-404__item">
+                            <span class="error-404__head">Повноваження не підтверджено.</span>
+                            <span class="error-404__desc">Ваші повноваження не були підтверджені протягом відведеного часу. Сесію анульовано.</span>
+                        </div>
+                    </div>
+
+                    <!-- ===== Термінальний рядок ===== -->
+                    <div class="terminal-bar">
+                        <span class="dot"></span>
+                        <span class="cmd">$ ACCESS_DENIED</span>
+                        <span style="color:#ff4444;">|</span>
+                        <span style="color:#ff5555;">ERROR: 0x00FF1A</span>
+                        <span style="color:#ff4444;">|</span>
+                        <span style="color:#ff3333;">STATUS: BLOCKED</span>
+                        <span class="cursor"></span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="footer"></footer>
+
+    <script type="module" src="../js/init.js"></script>
+</body>
+</html>

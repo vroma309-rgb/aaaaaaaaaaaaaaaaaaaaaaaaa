@@ -1,0 +1,12 @@
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+    transition:
+        var(--transition-theme-bg),
+        var(--transition-theme-color),
+        var(--transition-theme-border),
+        var(--transition-theme-fill),
+        var(--transition-theme-stroke),
+        var(--transition-theme-shadow) !important;
+}

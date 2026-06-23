@@ -1,0 +1,180 @@
+/* ===== Фон ===== */
+body {
+    background:
+        radial-gradient(circle at top, rgba(255, 0, 0, 0.08), transparent 40%),
+        linear-gradient(180deg, #070707 0%, #030303 100%);
+    color: #d8d8d8;
+}
+
+/* ===== Основний блок ===== */
+.error-404 {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 0;
+    text-align: center;
+}
+
+/* ===== Код 404 ===== */
+.error-404__code {
+    font-size: clamp(90px, 15vw, 160px);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 20px;
+    color: #ff2424;
+    text-shadow:
+        0 0 15px rgba(255, 0, 0, .5),
+        0 0 40px rgba(255, 0, 0, .25);
+    animation: glow 2s infinite alternate;
+}
+
+/* ===== Заголовок ===== */
+.error-404__title {
+    font-size: 28px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    color: #fff;
+    margin-bottom: 25px;
+}
+
+/* ===== Опис ===== */
+.error-404__intro {
+    max-width: 700px;
+    margin: 0 auto 50px;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #9b9b9b;
+}
+
+/* ===== Список ===== */
+.error-404__list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 850px;
+    margin: auto;
+}
+
+/* ===== Картка ===== */
+.error-404__item {
+    position: relative;
+    background: rgba(15, 15, 15, .85);
+    border: 1px solid rgba(255, 255, 255, .05);
+    border-left: 4px solid #ff2a2a;
+    border-radius: 16px;
+    padding: 22px 25px;
+    text-align: left;
+    overflow: hidden;
+    transition: .3s ease;
+    box-shadow: 0 0 25px rgba(255, 0, 0, .05);
+}
+
+.error-404__item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.03),
+        transparent
+    );
+    transform: translateX(-100%);
+    transition: .6s;
+}
+
+.error-404__item:hover::before {
+    transform: translateX(100%);
+}
+
+.error-404__item:hover {
+    transform: translateY(-4px);
+    border-left-color: #ff5555;
+    box-shadow: 0 0 30px rgba(255, 0, 0, .15);
+}
+
+/* ===== Заголовок картки ===== */
+.error-404__head {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ff5a5a;
+}
+
+/* ===== Текст картки ===== */
+.error-404__desc {
+    display: block;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #a5a5a5;
+}
+
+/* ===== Header / Footer ===== */
+.header,
+.footer {
+    background: rgba(10, 10, 10, .95) !important;
+    border-color: rgba(255,255,255,.05) !important;
+}
+
+/* ===== Скролбар ===== */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2c2c2c;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff2a2a;
+}
+
+/* ===== Анімація ===== */
+@keyframes glow {
+    from {
+        text-shadow:
+            0 0 15px rgba(255,0,0,.4),
+            0 0 40px rgba(255,0,0,.15);
+    }
+
+    to {
+        text-shadow:
+            0 0 30px rgba(255,0,0,.7),
+            0 0 70px rgba(255,0,0,.3);
+    }
+}
+
+/* ===== Адаптивність ===== */
+@media (max-width: 768px) {
+
+    .error-404 {
+        padding: 50px 0;
+    }
+
+    .error-404__title {
+        font-size: 22px;
+        letter-spacing: 4px;
+    }
+
+    .error-404__intro {
+        font-size: 15px;
+    }
+
+    .error-404__item {
+        padding: 18px;
+    }
+
+    .error-404__head {
+        font-size: 14px;
+    }
+
+    .error-404__desc {
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,123 @@
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+
+body {
+    font-family: var(--typography-font-main);
+    font-size: var(--typography-body-fs);
+    line-height: var(--typography-body-lh);
+    font-weight: var(--typography-fw-normal);
+    color: var(--typography-color-text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+h1, .h1 {
+    font-size: var(--typography-h1-fs);
+    line-height: var(--typography-h1-lh);
+    font-weight: var(--typography-fw-bold);
+    margin-bottom: var(--typography-h1-mb);
+}
+
+h2, .h2 {
+    font-size: var(--typography-h2-fs);
+    line-height: var(--typography-h2-lh);
+    font-weight: var(--typography-fw-semibold);
+    margin-bottom: var(--typography-h2-mb);
+}
+
+h3, .h3 {
+    font-size: var(--typography-h3-fs);
+    line-height: var(--typography-h3-lh);
+    font-weight: var(--typography-fw-semibold);
+    margin-bottom: var(--typography-h3-mb);
+}
+
+h4, .h4 {
+    font-size: var(--typography-h4-fs);
+    line-height: var(--typography-h4-lh);
+    font-weight: var(--typography-fw-medium);
+    margin-bottom: var(--typography-h4-mb);
+}
+
+h5, .h5 {
+    font-size: var(--typography-h5-fs);
+    line-height: var(--typography-h5-lh);
+    font-weight: var(--typography-fw-medium);
+    margin-bottom: var(--typography-h5-mb);
+}
+
+h6, .h6 {
+    font-size: var(--typography-h6-fs);
+    line-height: var(--typography-h6-lh);
+    font-weight: var(--typography-fw-semibold);
+    margin-bottom: var(--typography-h6-mb);
+}
+
+p {
+    font-size: var(--typography-body-fs);
+    line-height: var(--typography-body-lh);
+    margin-bottom: var(--typography-p-mb);
+}
+
+small {
+    font-size: var(--typography-small-fs);
+    line-height: 1.4;
+}
+
+a {
+    color: var(--typography-color-link);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: var(--typography-color-link-hover);
+    text-decoration: underline;
+}
+
+ul, ol {
+    margin-bottom: var(--typography-list-mb);
+    padding-left: var(--typography-list-padding);
+}
+
+ul {
+    list-style-type: disc;
+}
+
+ol {
+    list-style-type: decimal;
+}
+
+li {
+    margin-bottom: var(--typography-li-mb);
+}
+
+li > ul,
+li > ol {
+    margin-top: var(--typography-li-mb);
+    margin-bottom: 0;
+}
+
+strong, b {
+    font-weight: var(--typography-fw-bold);
+}
+
+em, i {
+    font-style: italic;
+}
+
+blockquote {
+    font-style: italic;
+    border-left: var(--typography-quote-border);
+    padding: var(--typography-quote-padding);
+    margin: var(--typography-quote-margin);
+    color: var(--typography-color-muted);
+}
+
+code {
+    font-family: var(--typography-font-code);
+    background: var(--typography-color-bg-code);
+    padding: var(--typography-code-padding);
+    border-radius: var(--typography-code-radius);
+}

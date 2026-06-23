@@ -1,0 +1,32 @@
+.theme-dark {
+    --header-bg: #000;                    /* .header */
+    --header-border: #1a1a1a;            /* .header, .header-mobile-nav */
+    --header-logo: #e7e7e7;              /* .header-logo */
+    --header-accent: #5b8cff;            /* .header-logo:hover, .header-link:hover, .header-link::after, .mobile-nav-row a:hover, .mobile-nav-row a::after */
+    --header-link: #e7e7e7;              /* .header-link, .header-burger span, .mobile-nav-row a */
+    --header-lang: #999999;              /* .header-lang-link */
+    --header-lang-active: #ffffff;       /* .header-lang-link--active, .header-lang-link:hover */
+    --header-theme: #e7e7e7;             /* .header-theme */
+    --header-theme-hover: #8a8a8a;       /* .header-theme:hover */
+} 
+.theme-dark {
+    --footer-bg: #000;              /* .footer */
+    --footer-border: #1a1a1a;      /* .footer, .footer-bottom */
+    --footer-title: #ffffff;       /* .footer-title */
+    --footer-accent: #5b8cff;      /* .footer-link:hover */
+    --footer-link: #999999;        /* .footer-link, .footer-text */
+    --footer-muted: #666666;       /* .footer-copy */
+}
+.theme-light{
+        --bg: #fff;
+
+}
+.theme-dark {
+    --btn-social-bg: #0a0a0a;
+    --btn-social-border: #1a1a1a;
+    --btn-social-text: #ffffff;
+    --btn-social-muted: #9aa0a6;
+    --btn-social-accent: #5b8cff;
+}.theme-dark {
+    --social-links-text: #ffffff;
+}

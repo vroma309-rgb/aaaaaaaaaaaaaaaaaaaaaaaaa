@@ -1,0 +1,241 @@
+/* Reset CSS - повне скидання всіх браузерних стилів */
+
+/* Видаляє всі відступи, поля та межі */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-sizing: border-box;
+}
+
+/* Скидання стилів для HTML та body */
+html,
+body {
+    height: 100%;
+    width: 100%;
+    font-size: 100%;
+    line-height: 1.15;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* Видаляє стандартне виділення при натисканні */
+html {
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+html::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari, Edge */
+}
+
+/* Скидання для списків */
+ul,
+ol {
+    list-style: none;
+}
+
+/* Скидання для посилань */
+a {
+    text-decoration: none;
+    color: inherit;
+    background-color: transparent;
+}
+
+/* Скидання для зображень */
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Скидання для форм */
+input,
+button,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    outline: none;
+}
+
+/* Скидання для кнопок */
+button {
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+/* Скидання для полів вводу */
+input,
+textarea {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Забороняє зміну розміру textarea */
+textarea {
+    resize: vertical;
+}
+
+/* Скидання для таблиць */
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+/* Скидання для заголовків */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+/* Скидання для параграфів */
+p {
+    font-size: inherit;
+    line-height: inherit;
+}
+
+/* Скидання для цитат */
+blockquote,
+q {
+    quotes: none;
+}
+
+blockquote::before,
+blockquote::after,
+q::before,
+q::after {
+    content: '';
+    content: none;
+}
+
+/* Скидання для hr */
+hr {
+    height: 1px;
+    background-color: currentColor;
+    border: none;
+    opacity: 0.25;
+}
+
+/* Скидання для details */
+details {
+    display: block;
+}
+
+summary {
+    display: list-item;
+    cursor: pointer;
+}
+
+/* Приховує стрілки в input type="number" */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+
+/* Скидання для autofill */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px transparent inset;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Плавний скрол для всієї сторінки */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Видаляє підкреслення у посилань при наведенні */
+a:hover,
+a:active {
+    outline: none;
+}
+
+/* Видаляє outline для елементів при фокусі (але залишає для доступності) */
+:focus {
+    outline: none;
+}
+
+:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+/* Скидання для iframe */
+iframe {
+    border: none;
+    width: 100%;
+}
+
+/* Прибирає маркери з input типу search */
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Скидання для progress */
+progress {
+    vertical-align: baseline;
+}
+
+/* Скидання для meter */
+meter {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Видаляє фон у активних кнопок на мобільних */
+button:active {
+    background: none;
+}
+
+/* Скидання для fieldset */
+fieldset {
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Скидання для legend */
+legend {
+    display: table;
+    max-width: 100%;
+    white-space: normal;
+}
+
+/* Видаляє стандартний outline для деталей */
+details>summary {
+    list-style: none;
+}
+
+details>summary::-webkit-details-marker {
+    display: none;
+}

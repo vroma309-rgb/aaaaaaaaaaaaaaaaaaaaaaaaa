@@ -1,0 +1,250 @@
+.header {
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--header-border);
+}
+
+.header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 70px;
+}
+
+.header-logo {
+    justify-self: start;
+    font-weight: bold;
+    font-size: 22px;
+    color: var(--header-logo);
+    text-decoration: none;
+    transition: var(--transition-header-color-logo);
+}
+
+.header-logo:hover {
+    color: var(--header-accent);
+    text-decoration: none;
+}
+
+.header-nav {
+    justify-self: center;
+    opacity: 1;
+    visibility: visible;
+    transition: var(--transition-header-nav);
+}
+
+.header-list {
+    display: flex;
+    list-style: none;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+}
+
+.header-item {
+    align-items: center;
+    margin: 0;
+}
+
+.header-link {
+    color: var(--header-link);
+    font-size: 16px;
+    padding: 6px 0;
+    text-decoration: none;
+    position: relative;
+    transition: var(--transition-header-color-link);
+}
+
+.header-link:hover {
+    color: var(--header-accent);
+    text-decoration: none;
+}
+
+.header-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: 2px;
+    left: 50%;
+    background-color: var(--header-accent);
+    transition: var(--transition-header-width), var(--transition-header-left);
+}
+
+.header-link:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+.header-actions {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-lang {
+    display: flex;
+    gap: 8px;
+}
+
+.header-lang-link {
+    color: var(--header-lang);
+    font-size: 16px;
+    text-decoration: none;
+    transition: var(--transition-header-color-lang);
+}
+
+.header-lang-link--active,
+.header-lang-link:hover {
+    color: var(--header-lang-active);
+    text-decoration: none;
+}
+
+.header-theme {
+    color: var(--header-theme);
+    font-size: 20px;
+    cursor: pointer;
+    transition: var(--transition-header-color-theme);
+}
+
+.header-theme:hover {
+    color: var(--header-theme-hover);
+    text-decoration: none;
+}
+
+/* Бургер */
+.header-burger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-header-burger);
+}
+
+.header-burger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: var(--header-link);
+    margin: 4px 0;
+    transition: var(--transition-header-burger-span);
+    border-radius: 2px;
+}
+
+.header-burger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.header-burger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.header-burger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Мобільне меню */
+.header-mobile-nav {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: var(--transition-header-mobile-nav);
+    border-top: 1px solid var(--header-border);
+}
+
+.header-mobile-nav.active {
+    max-height: 100px;
+    opacity: 1;
+}
+
+.mobile-nav-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 0;
+}
+
+.mobile-nav-row {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+}
+
+.mobile-nav-row a {
+    color: var(--header-link);
+    text-decoration: none;
+    font-size: 15px;
+    padding: 4px 0;
+    position: relative;
+    transition: var(--transition-header-color-link);
+}
+
+.mobile-nav-row a:hover {
+    color: var(--header-accent);
+}
+
+.mobile-nav-row a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: 2px;
+    left: 50%;
+    background-color: var(--header-accent);
+    transition: var(--transition-header-width), var(--transition-header-left);
+}
+
+.mobile-nav-row a:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+@media (max-width: 600px) {
+    .header-nav {
+        opacity: 0;
+        visibility: hidden;
+        position: absolute;
+        pointer-events: none;
+    }
+
+    .header-burger {
+        display: block;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .header-inner {
+        grid-template-columns: 1fr auto auto;
+    }
+}
+
+@media (min-width: 601px) {
+    .header-nav {
+        opacity: 1;
+        visibility: visible;
+        position: static;
+        pointer-events: auto;
+    }
+
+    .header-burger {
+        opacity: 0;
+        visibility: hidden;
+        display: block;
+        pointer-events: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

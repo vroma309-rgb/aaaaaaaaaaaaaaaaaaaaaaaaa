@@ -1,0 +1,34 @@
+/* social-links.css */
+.social-links-profile {
+    text-align: center;
+    margin-bottom: 40px;
+    margin-top: 20px;
+}
+
+.social-links-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 16px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.social-links-name {
+    color: var(--social-links-text);
+    font-size: 32px;
+}
+
+.social-links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.social-links-bottom {
+    text-align: center;
+    margin-top: 40px;
+    padding-bottom: 20px;
+}
